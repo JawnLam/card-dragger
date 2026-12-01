@@ -1,0 +1,112 @@
+/**
+ * CardDragger CSS - Styles for drag-and-drop cards
+ * Extracted from Quick Comments v1.0
+ * 
+ * @version 1.0.0
+ */
+
+/* ============================================
+   CSS Custom Properties (Theming)
+   ============================================ */
+
+:root {
+    /* Drag handle colors */
+    --drag-handle-color: #999999;
+    --drag-handle-hover: #333333;
+    
+    /* Dragging state */
+    --drag-opacity: 0.6;
+    --drag-rotation: 2deg;
+    --drag-scale: 1.05;
+    --drag-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    
+    /* Placeholder */
+    --drag-placeholder-bg: transparent;
+}
+
+/* ============================================
+   Drag Handle Styling
+   ============================================ */
+
+.drag-handle {
+    cursor: grab;
+    color: var(--drag-handle-color);
+    font-size: 16px;
+    user-select: none;
+    padding: 0 8px 0 0;
+    line-height: 1;
+    transition: color 0.2s ease;
+}
+
+.drag-handle:hover {
+    color: var(--drag-handle-hover);
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+/* ============================================
+   Dragging State
+   ============================================ */
+
+.card.dragging {
+    opacity: var(--drag-opacity);
+    transform: rotate(var(--drag-rotation)) scale(var(--drag-scale));
+    cursor: grabbing !important;
+    box-shadow: var(--drag-shadow);
+    transition: none; /* Disable transitions during drag */
+}
+
+/* ============================================
+   Placeholder
+   ============================================ */
+
+.drag-placeholder {
+    background: var(--drag-placeholder-bg);
+    border: 2px dashed rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    margin: 8px 0;
+}
+
+/* ============================================
+   Card Transitions (for smooth reordering)
+   ============================================ */
+
+.card {
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Disable transitions while dragging */
+.card.dragging {
+    transition: none !important;
+}
+
+/* ============================================
+   Optional: Dark Theme Support
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --drag-handle-color: #666666;
+        --drag-handle-hover: #cccccc;
+    }
+    
+    .drag-placeholder {
+        border-color: rgba(255, 255, 255, 0.2);
+    }
+}
+
+/* ============================================
+   Optional: Accessibility - Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        transition: none !important;
+    }
+    
+    .card.dragging {
+        transform: scale(var(--drag-scale)); /* Remove rotation */
+    }
+}

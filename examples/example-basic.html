@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardDragger - Basic Example</title>
+    <link rel="stylesheet" href="../card-dragger.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        #card-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .card {
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card:last-child {
+            margin-bottom: 0;
+        }
+
+        .drag-handle {
+            font-size: 20px;
+            color: #999;
+        }
+
+        .card-content {
+            flex: 1;
+        }
+
+        .card-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .info {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #1976d2;
+        }
+    </style>
+</head>
+<body>
+    <h1>CardDragger - Basic Example</h1>
+    <p class="subtitle">Drag cards by their handle (⋮⋮) to reorder them</p>
+
+    <div class="info">
+        💡 <strong>Tip:</strong> Open the browser console to see reorder events logged.
+    </div>
+
+    <div id="card-container">
+        <div class="card">
+            <div class="drag-handle">⋮⋮</div>
+            <div class="card-content">
+                <div class="card-title">Task 1: Design mockups</div>
+                <div class="card-description">Create initial wireframes and visual designs</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="drag-handle">⋮⋮</div>
+            <div class="card-content">
+                <div class="card-title">Task 2: Set up development environment</div>
+                <div class="card-description">Install dependencies and configure tools</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="drag-handle">⋮⋮</div>
+            <div class="card-content">
+                <div class="card-title">Task 3: Build core features</div>
+                <div class="card-description">Implement main functionality</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="drag-handle">⋮⋮</div>
+            <div class="card-content">
+                <div class="card-title">Task 4: Write tests</div>
+                <div class="card-description">Create unit and integration tests</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="drag-handle">⋮⋮</div>
+            <div class="card-content">
+                <div class="card-title">Task 5: Deploy to production</div>
+                <div class="card-description">Push to live environment</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../card-dragger.js"></script>
+    <script>
+        // Initialize CardDragger
+        const dragger = new CardDragger({
+            container: '#card-container',
+            cardSelector: '.card',
+            handleSelector: '.drag-handle',
+            onReorder: (oldIndex, newIndex, card) => {
+                console.log(`Card moved from position ${oldIndex} to ${newIndex}`);
+                console.log('Card element:', card);
+            },
+            onDragStart: (index, card) => {
+                console.log(`Started dragging card at position ${index}`);
+            },
+            onDragEnd: (index, card) => {
+                console.log(`Finished dragging, card is now at position ${index}`);
+            }
+        });
+
+        console.log('CardDragger initialized!');
+        console.log('Try dragging the cards and watch the console for events.');
+    </script>
+</body>
+</html>

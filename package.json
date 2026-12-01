@@ -1,0 +1,32 @@
+{
+  "name": "card-dragger",
+  "version": "1.0.0",
+  "description": "Lightweight, zero-dependency vanilla JS library for smooth drag-and-drop card reordering.",
+  "main": "card-dragger.js",
+  "style": "card-dragger.css",
+  "files": [
+    "card-dragger.js",
+    "card-dragger.css",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "drag-and-drop",
+    "dnd",
+    "reorder",
+    "cards",
+    "sortable",
+    "vanilla-js",
+    "zero-dependency"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JawnLam/card-dragger.git"
+  },
+  "homepage": "https://github.com/JawnLam/card-dragger#readme",
+  "bugs": {
+    "url": "https://github.com/JawnLam/card-dragger/issues"
+  },
+  "author": "JawnLam",
+  "license": "MIT"
+}

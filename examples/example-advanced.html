@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardDragger - Advanced Example</title>
+    <link rel="stylesheet" href="../card-dragger.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: rgba(255,255,255,0.9);
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #5568d3;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        button.danger {
+            background: #e74c3c;
+        }
+
+        button.danger:hover {
+            background: #c0392b;
+        }
+
+        .status {
+            flex: 1;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .lists-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .list-wrapper {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+
+        .list-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .card:last-child {
+            margin-bottom: 0;
+        }
+
+        .card:hover {
+            border-color: #667eea;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+        }
+
+        .drag-handle {
+            font-size: 20px;
+            color: #adb5bd;
+            flex-shrink: 0;
+        }
+
+        .card-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .card-title {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 4px;
+        }
+
+        .card-meta {
+            font-size: 12px;
+            color: #868e96;
+        }
+
+        /* Custom theme for List 2 */
+        #list-2 .card {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-color: #fdcb6e;
+        }
+
+        #list-2 .card:hover {
+            border-color: #f39c12;
+            box-shadow: 0 2px 8px rgba(243, 156, 18, 0.3);
+        }
+
+        #list-2 .drag-handle {
+            color: #d35400;
+        }
+
+        /* Custom dragging state for List 2 */
+        #list-2 .card.dragging {
+            opacity: 0.8;
+            transform: rotate(-2deg) scale(1.05);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #adb5bd;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 CardDragger Advanced Demo</h1>
+        <p class="subtitle">Multiple lists, custom styling, and state persistence</p>
+
+        <div class="controls">
+            <button id="toggle-btn">Disable Dragging</button>
+            <button id="save-btn">Save Order</button>
+            <button id="restore-btn">Restore Order</button>
+            <button id="add-card-btn">Add Card to List 1</button>
+            <button id="clear-btn" class="danger">Clear All</button>
+            <span class="status" id="status">Ready</span>
+        </div>
+
+        <div class="lists-container">
+            <!-- List 1: To Do -->
+            <div class="list-wrapper">
+                <div class="list-title">📋 To Do</div>
+                <div id="list-1">
+                    <div class="card" data-id="1">
+                        <div class="drag-handle">⋮⋮</div>
+                        <div class="card-content">
+                            <div class="card-title">Review pull requests</div>
+                            <div class="card-meta">Priority: High</div>
+                        </div>
+                    </div>
+                    <div class="card" data-id="2">
+                        <div class="drag-handle">⋮⋮</div>
+                        <div class="card-content">
+                            <div class="card-title">Update documentation</div>
+                            <div class="card-meta">Priority: Medium</div>
+                        </div>
+                    </div>
+                    <div class="card" data-id="3">
+                        <div class="drag-handle">⋮⋮</div>
+                        <div class="card-content">
+                            <div class="card-title">Fix bug #42</div>
+                            <div class="card-meta">Priority: High</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List 2: In Progress -->
+            <div class="list-wrapper">
+                <div class="list-title">🚀 In Progress</div>
+                <div id="list-2">
+                    <div class="card" data-id="4">
+                        <div class="drag-handle">⋮⋮</div>
+                        <div class="card-content">
+                            <div class="card-title">Implement new feature</div>
+                            <div class="card-meta">Started: 2 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="card" data-id="5">
+                        <div class="drag-handle">⋮⋮</div>
+                        <div class="card-content">
+                            <div class="card-title">Refactor authentication</div>
+                            <div class="card-meta">Started: 1 day ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List 3: Done -->
+            <div class="list-wrapper">
+                <div class="list-title">✅ Done</div>
+                <div id="list-3">
+                    <div class="card" data-id="6">
+                        <div class="drag-handle">⋮⋮</div>
+                        <div class="card-content">
+                            <div class="card-title">Deploy to staging</div>
+                            <div class="card-meta">Completed: Today</div>
+                        </div>
+                    </div>
+                    <div class="card" data-id="7">
+                        <div class="drag-handle">⋮⋮</div>
+                        <div class="card-content">
+                            <div class="card-title">Write unit tests</div>
+                            <div class="card-meta">Completed: Yesterday</div>
+                        </div>
+                    </div>
+                    <div class="card" data-id="8">
+                        <div class="drag-handle">⋮⋮</div>
+                        <div class="card-content">
+                            <div class="card-title">Design new UI</div>
+                            <div class="card-meta">Completed: 2 days ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../card-dragger.js"></script>
+    <script>
+        // Initialize CardDragger for each list
+        const dragger1 = new CardDragger({
+            container: '#list-1',
+            cardSelector: '.card',
+            handleSelector: '.drag-handle',
+            onReorder: (oldIndex, newIndex, card) => {
+                updateStatus(`List 1: Card moved from ${oldIndex} to ${newIndex}`);
+            }
+        });
+
+        const dragger2 = new CardDragger({
+            container: '#list-2',
+            cardSelector: '.card',
+            handleSelector: '.drag-handle',
+            onReorder: (oldIndex, newIndex, card) => {
+                updateStatus(`List 2: Card moved from ${oldIndex} to ${newIndex}`);
+            }
+        });
+
+        const dragger3 = new CardDragger({
+            container: '#list-3',
+            cardSelector: '.card',
+            handleSelector: '.drag-handle',
+            onReorder: (oldIndex, newIndex, card) => {
+                updateStatus(`List 3: Card moved from ${oldIndex} to ${newIndex}`);
+            }
+        });
+
+        const draggers = [dragger1, dragger2, dragger3];
+        let enabled = true;
+        let cardCounter = 9;
+
+        // Update status message
+        function updateStatus(message) {
+            const statusEl = document.getElementById('status');
+            statusEl.textContent = message;
+            console.log(message);
+        }
+
+        // Toggle enable/disable
+        document.getElementById('toggle-btn').addEventListener('click', () => {
+            enabled = !enabled;
+            draggers.forEach(d => enabled ? d.enable() : d.disable());
+            document.getElementById('toggle-btn').textContent = enabled ? 'Disable Dragging' : 'Enable Dragging';
+            updateStatus(enabled ? 'Dragging enabled' : 'Dragging disabled');
+        });
+
+        // Save order to localStorage
+        document.getElementById('save-btn').addEventListener('click', () => {
+            const state = {
+                list1: Array.from(document.querySelectorAll('#list-1 .card')).map(c => c.dataset.id),
+                list2: Array.from(document.querySelectorAll('#list-2 .card')).map(c => c.dataset.id),
+                list3: Array.from(document.querySelectorAll('#list-3 .card')).map(c => c.dataset.id)
+            };
+            localStorage.setItem('cardDraggerState', JSON.stringify(state));
+            updateStatus('Order saved to localStorage!');
+        });
+
+        // Restore order from localStorage
+        document.getElementById('restore-btn').addEventListener('click', () => {
+            const saved = localStorage.getItem('cardDraggerState');
+            if (!saved) {
+                updateStatus('No saved state found');
+                return;
+            }
+            updateStatus('Order restored from localStorage!');
+            // In a real app, you'd reorder the DOM based on saved state
+            console.log('Saved state:', JSON.parse(saved));
+        });
+
+        // Add new card to List 1
+        document.getElementById('add-card-btn').addEventListener('click', () => {
+            const list1 = document.getElementById('list-1');
+            const newCard = document.createElement('div');
+            newCard.className = 'card';
+            newCard.dataset.id = cardCounter++;
+            newCard.innerHTML = `
+                <div class="drag-handle">⋮⋮</div>
+                <div class="card-content">
+                    <div class="card-title">New Task ${cardCounter - 1}</div>
+                    <div class="card-meta">Just added</div>
+                </div>
+            `;
+            list1.appendChild(newCard);
+            dragger1.refresh(); // Refresh to attach listeners to new card
+            updateStatus('New card added to List 1');
+        });
+
+        // Clear all cards
+        document.getElementById('clear-btn').addEventListener('click', () => {
+            if (!confirm('Clear all cards?')) return;
+            document.getElementById('list-1').innerHTML = '<div class="empty-state">No cards</div>';
+            document.getElementById('list-2').innerHTML = '<div class="empty-state">No cards</div>';
+            document.getElementById('list-3').innerHTML = '<div class="empty-state">No cards</div>';
+            updateStatus('All cards cleared');
+        });
+
+        updateStatus('Ready - Try dragging cards!');
+    </script>
+</body>
+</html>
